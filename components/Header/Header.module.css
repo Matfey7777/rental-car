@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 104px;
+  height: 16px;
+}
+
+.navList {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.itemLink {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 125%;
+  text-align: center;
+
+  transition:
+    color 0.3s cubic-bezier(0.075, 0.82, 0.165, 1),
+    text-decoration-color 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.itemLink:hover {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 125%;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  color: var(--light-blue);
+  text-decoration-color: var(--light-blue);
+}
