@@ -1,0 +1,2 @@
+import styles from "./Loader.module.css";
+export default function Loader(){return <div className={styles.overlay} role="status"><div className={styles.modal}><span className={styles.spinner}/><h2>Loading cars...</h2><p>Please wait while we fetch the best cars for you</p></div></div>}
