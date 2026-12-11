@@ -1,0 +1,36 @@
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+.leftColumn { display: flex; flex-direction: column; gap: 24px; }
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--badges);
+}
+.photo img { object-fit: cover; }
+.info {
+  padding: 28px;
+  border-radius: 14px;
+  background: var(--white);
+}
+.carHeader { display: flex; justify-content: space-between; gap: 16px; }
+.carHeader h1 { margin: 0 0 8px; font-size: 22px; }
+.carHeader p { margin: 0; color: var(--gray); font-size: 13px; }
+.price { color: var(--light-blue); font-size: 20px; font-weight: 600; white-space: nowrap; }
+.description { margin: 24px 0; font-size: 14px; }
+.infoSection { padding: 20px 0; border-top: 1px solid var(--gray-light); }
+.infoSection h2 { margin: 0 0 14px; font-size: 16px; }
+.infoSection ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.infoSection li { font-size: 13px; }
+.state { min-height: 55vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+@media (max-width: 800px) {
+  .details { grid-template-columns: 1fr; }
+}
