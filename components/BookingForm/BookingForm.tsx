@@ -32,7 +32,9 @@ export default function BookingForm({ carId }: Props) {
   return (
     <section className={styles.formCard}>
       <h2>Book your car now</h2>
-      <p className={styles.description}>Stay connected! We are always ready to help you.</p>
+      <p className={styles.description}>
+        Stay connected! We are always ready to help you.
+      </p>
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <label>
@@ -69,6 +71,7 @@ export default function BookingForm({ carId }: Props) {
             onChange={(event) => setComment(event.target.value)}
             rows={4}
             maxLength={500}
+            className={styles.textarea}
           />
         </label>
 
