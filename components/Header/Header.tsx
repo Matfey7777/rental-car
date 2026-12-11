@@ -18,7 +18,7 @@ export default function Header() {
             </Link>
           </li>
           <li>
-            <Link className={style.itemLink} href="">
+            <Link className={style.itemLink} href="/catalog">
               Catalog
             </Link>
           </li>
