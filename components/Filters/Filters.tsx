@@ -1,78 +1,131 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import type { CarsFilters, CarsParams } from "@/lib/api";
-import styles from "./Filters.module.css";
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import Dropdown, { type DropdownOption } from '@/components/Dropdown/Dropdown';
+import { getFilterOptions } from '@/lib/api';
+import type { CarFilters } from '@/types/car';
+import css from './Filters.module.css';
 
-type Props = {
-  options: CarsFilters;
-  onApply: (filters: Omit<CarsParams, "page" | "perPage">) => void;
-};
+interface FiltersProps {
+  initialFilters: CarFilters;
+  onSearch: (filters: CarFilters) => void;
+  onReset: () => void;
+}
 
-const priceOptions = [30, 40, 50, 60, 70, 80];
+const PRICE_STEP = 10;
 
-export default function Filters({ options, onApply }: Props) {
-  const [brand, setBrand] = useState("");
-  const [price, setPrice] = useState("");
-  const [minMileage, setMinMileage] = useState("");
-  const [maxMileage, setMaxMileage] = useState("");
+function getPriceOptions(min: number, max: number): DropdownOption[] {
+  const options: DropdownOption[] = [];
+  for (let price = min; price <= max; price += PRICE_STEP) {
+    options.push({ value: String(price), label: String(price) });
+  }
+  return options;
+}
 
-  useEffect(() => {
-    onApply({
-      ...(brand ? { brand } : {}),
-      ...(price ? { price: Number(price) } : {}),
-      ...(minMileage ? { minMileage: Number(minMileage) } : {}),
-      ...(maxMileage ? { maxMileage: Number(maxMileage) } : {}),
-    });
-  }, [brand, price, minMileage, maxMileage, onApply]);
+// keep only digits in mileage inputs
+const onlyDigits = (value: string) => value.replace(/\D/g, '');
 
-  const clear = () => {
-    setBrand("");
-    setPrice("");
-    setMinMileage("");
-    setMaxMileage("");
+export default function Filters({ initialFilters, onSearch, onReset }: FiltersProps) {
+  const [brand, setBrand] = useState(initialFilters.brand ?? '');
+  const [price, setPrice] = useState(initialFilters.price ?? '');
+  const [minMileage, setMinMileage] = useState(initialFilters.minMileage ?? '');
+  const [maxMileage, setMaxMileage] = useState(initialFilters.maxMileage ?? '');
+
+  const { data: filterOptions } = useQuery({
+    queryKey: ['filterOptions'],
+    queryFn: getFilterOptions,
+    staleTime: Infinity,
+  });
+
+  const brandOptions: DropdownOption[] =
+    filterOptions?.brands.map(item => ({ value: item, label: item })) ?? [];
+  const priceOptions = filterOptions
+    ? getPriceOptions(filterOptions.price.min, filterOptions.price.max)
+    : [];
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    let from = minMileage;
+    let to = maxMileage;
+    // if the user mixed up "from" and "to", swap them
+    if (from && to && Number(from) > Number(to)) {
+      [from, to] = [to, from];
+      setMinMileage(from);
+      setMaxMileage(to);
+    }
+
+    onSearch({ brand, price, minMileage: from, maxMileage: to });
+  };
+
+  const handleClear = () => {
+    setBrand('');
+    setPrice('');
+    setMinMileage('');
+    setMaxMileage('');
+    onReset();
   };
 
   return (
-    <section className={styles.filters} aria-label="Car filters">
-      <label className={styles.field}>
-        <span>Car brand</span>
-        <select value={brand} onChange={(event) => setBrand(event.target.value)}>
-          <option value="">Choose a brand</option>
-          {options.brands.map((item) => <option key={item} value={item}>{item}</option>)}
-        </select>
-      </label>
-      <label className={styles.field}>
-        <span>Price / 1 hour</span>
-        <select value={price} onChange={(event) => setPrice(event.target.value)}>
-          <option value="">Choose a price</option>
-          {priceOptions.map((item) => <option key={item} value={item}>To ${item}</option>)}
-        </select>
-      </label>
-      <fieldset className={styles.mileage}>
-        <legend>Car mileage / km</legend>
-        <label>
-          <span className={styles.visuallyHidden}>Minimum mileage</span>
+    <form className={css.form} onSubmit={handleSubmit}>
+      <Dropdown
+        label="Car brand"
+        placeholder="Choose a brand"
+        options={brandOptions}
+        value={brand}
+        onChange={setBrand}
+        className={css.brand}
+      />
+
+      <Dropdown
+        label="Price/ 1 hour"
+        placeholder="Choose a price"
+        options={priceOptions}
+        value={price}
+        onChange={setPrice}
+        formatSelected={option => `To $${option.label}`}
+        className={css.price}
+      />
+
+      <fieldset className={css.mileage}>
+        <legend className={css.label}>Car mileage / km</legend>
+        <div className={css.mileageInputs}>
           <input
-            type="number"
-            min="0"
+            type="text"
+            inputMode="numeric"
+            name="minMileage"
             placeholder="From"
+            aria-label="Mileage from, km"
+            className={`${css.input} ${css.inputFrom}`}
             value={minMileage}
-            onChange={(event) => setMinMileage(event.target.value)}
+            onChange={(event: ChangeEvent<HTMLInputElement>) =>
+              setMinMileage(onlyDigits(event.target.value))
+            }
           />
-        </label>
-        <label>
-          <span className={styles.visuallyHidden}>Maximum mileage</span>
           <input
-            type="number"
-            min="0"
+            type="text"
+            inputMode="numeric"
+            name="maxMileage"
             placeholder="To"
+            aria-label="Mileage to, km"
+            className={`${css.input} ${css.inputTo}`}
             value={maxMileage}
-            onChange={(event) => setMaxMileage(event.target.value)}
+            onChange={(event: ChangeEvent<HTMLInputElement>) =>
+              setMaxMileage(onlyDigits(event.target.value))
+            }
           />
-        </label>
+        </div>
       </fieldset>
-      <button type="button" className={styles.clear} onClick={clear}>Clear filters</button>
-    </section>
+
+      <div className={css.actions}>
+        <button type="submit" className={css.searchButton}>
+          Search
+        </button>
+        <button type="button" className={css.clearButton} onClick={handleClear}>
+          Clear filters
+        </button>
+      </div>
+    </form>
   );
 }

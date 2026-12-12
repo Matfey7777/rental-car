@@ -1,4 +1,11 @@
-import Loader from "@/components/Loader/Loader";
-export default function CarLoading() {
-  return <Loader variant="page" title="Loading car details..." description="Getting the vehicle information ready." />;
+import Loader from '@/components/Loader/Loader';
+
+export default function Loading() {
+  return (
+    <Loader
+      variant="page"
+      title="Loading car..."
+      description="Please wait while we fetch the car details"
+    />
+  );
 }

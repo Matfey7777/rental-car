@@ -1,0 +1,103 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-gray);
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+  color: var(--color-main);
+  background-color: var(--color-white);
+}
+
+.selectText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding-right: 8px;
+  border: 1px solid var(--color-white);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 36px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* 9 options are visible, the rest scroll */
+  max-height: 270px;
+  padding: 12px 0 14px 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-light) transparent;
+}
+
+.options::-webkit-scrollbar {
+  width: 8px;
+}
+
+.options::-webkit-scrollbar-track {
+  margin: 10px 0;
+  background: transparent;
+}
+
+.options::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: var(--color-gray-light);
+}
+
+.option {
+  flex-shrink: 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.option:hover,
+.option:focus-visible,
+.selected {
+  color: var(--color-main);
+}
+
+.option:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}

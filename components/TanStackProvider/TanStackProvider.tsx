@@ -1,23 +1,25 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState, type ReactNode } from 'react';
 
-export default function TanStackProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+interface TanStackProviderProps {
+  children: ReactNode;
+}
+
+export default function TanStackProvider({ children }: TanStackProviderProps) {
+  // one QueryClient per browser session, created only once
   const [queryClient] = useState(
     () =>
       new QueryClient({
         defaultOptions: {
-          queries: { refetchOnWindowFocus: false, staleTime: 60_000 },
+          queries: {
+            staleTime: 60 * 1000,
+            refetchOnWindowFocus: false,
+          },
         },
       }),
   );
 
-  return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
+  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
 }

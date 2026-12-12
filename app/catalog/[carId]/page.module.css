@@ -1,1 +1,74 @@
-.state{display:flex;min-height:55vh;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}.state h1{margin:0;font-size:clamp(24px,4vw,32px)}.state p{max-width:440px;margin:12px 0 24px;color:var(--gray)}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.actions button,.actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 20px;border:1px solid var(--light-blue);border-radius:12px;background:var(--light-blue);color:var(--white);font-weight:600}.actions a{background:transparent;color:var(--main)}.actions button:disabled{cursor:wait;opacity:.65}
+.main {
+  flex-grow: 1;
+}
+
+.container {
+  display: flex;
+  gap: 32px;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 84px var(--container-padding) 104px;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex-shrink: 0;
+  width: 640px;
+}
+
+.imageWrapper {
+  position: relative;
+  height: 512px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-badges);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* laptops: the photo column shrinks a little */
+@media (max-width: 1279px) {
+  .leftColumn {
+    width: 50%;
+  }
+
+  .imageWrapper {
+    height: auto;
+    aspect-ratio: 640 / 512;
+  }
+}
+
+/* tablets and phones: one column — photo, details, booking form */
+@media (max-width: 1023px) {
+  .container {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .leftColumn {
+    display: contents;
+  }
+
+  .imageWrapper {
+    order: 1;
+  }
+
+  .container > :not(.leftColumn) {
+    order: 2;
+  }
+
+  .leftColumn > :last-child {
+    order: 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+}

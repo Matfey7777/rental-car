@@ -1,87 +1,51 @@
-import axios from "axios";
+import axios from 'axios';
+import type {
+  BookingRequest,
+  BookingResponse,
+  Car,
+  CarFilters,
+  CarsResponse,
+  FilterOptions,
+} from '@/types/car';
+
+// the backend allows at most 12 cars per page
+const CARS_PER_PAGE = 12;
 
 const api = axios.create({
-  baseURL: "https://car-rental-api.goit.study",
+  baseURL: 'https://car-rental-api.goit.study',
 });
 
-export type Car = {
-  id: string;
-  year: number;
-  brand: string;
-  model: string;
-  type: string;
-  img: string;
-  description: string;
-  fuelConsumption: string;
-  engine: string;
-  features: string[];
-  rentalPrice: string;
-  rentalCompany: string;
-  location: {
-    country: string;
-    city: string;
-    address: string;
-  };
-  rentalConditions: string[];
-  mileage: number;
-};
-
-export type CarsResponse = {
-  cars: Car[];
-  totalCars: number;
+interface GetCarsParams extends CarFilters {
   page: number;
-  totalPages: number;
-};
+}
 
-export type CarsParams = {
-  brand?: string;
-  price?: number;
-  minMileage?: number;
-  maxMileage?: number;
-  page?: number;
-  perPage?: number;
-};
+export async function getCars({ page, ...filters }: GetCarsParams): Promise<CarsResponse> {
+  // send only filters that are actually set
+  const activeFilters = Object.fromEntries(
+    Object.entries(filters).filter(([, value]) => value !== undefined && value !== ''),
+  );
 
-export type CarsFilters = {
-  brands: string[];
-  price: {
-    min: number;
-    max: number;
-  };
-};
+  const { data } = await api.get<CarsResponse>('/cars', {
+    params: { page, perPage: CARS_PER_PAGE, ...activeFilters },
+  });
 
-export type BookingRequestBody = {
-  name: string;
-  email: string;
-  comment?: string;
-};
-
-export type BookingRequestResponse = {
-  message: string;
-};
-
-export async function getCars(params: CarsParams = {}) {
-  const { data } = await api.get<CarsResponse>("/cars", { params });
   return data;
 }
 
-export async function getCarsFilters() {
-  const { data } = await api.get<CarsFilters>("/cars/filters");
-  return data;
-}
-
-export async function getCarById(id: string) {
+export async function getCarById(id: string): Promise<Car> {
   const { data } = await api.get<Car>(`/cars/${id}`);
+  return data;
+}
+
+export async function getFilterOptions(): Promise<FilterOptions> {
+  const { data } = await api.get<FilterOptions>('/cars/filters');
   return data;
 }
 
 export async function createBookingRequest(
   carId: string,
-  body: BookingRequestBody,
-) {
-  const { data } = await api.post<BookingRequestResponse>(
-    `/cars/${carId}/booking-requests`,
-    body,
-  );
+  body: BookingRequest,
+): Promise<BookingResponse> {
+  const { data } = await api.post<BookingResponse>(`/cars/${carId}/booking-requests`, body);
   return data;
 }

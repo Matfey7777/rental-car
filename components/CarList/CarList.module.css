@@ -1,0 +1,16 @@
+.list {
+  display: grid;
+  /* 4 × 276px + 3 × 32px = 1200px on desktop; fewer columns when there is less space */
+  grid-template-columns: repeat(auto-fill, 276px);
+  justify-content: center;
+  column-gap: 32px;
+  row-gap: 48px;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .list {
+    grid-template-columns: minmax(0, 400px);
+    row-gap: 24px;
+  }
+}
