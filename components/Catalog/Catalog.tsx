@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCarsFilters, type CarsFilters, type CarsParams } from "@/lib/api";
 import { useCars } from "@/hooks/useCars";
 import CatalogFilters from "@/components/CatalogFilters/CatalogFilters";
@@ -12,7 +12,14 @@ import styles from "./Catalog.module.css";
 
 type ActiveFilters = Omit<CarsParams, "page" | "perPage">;
 
+function normalizeFilters(filters: ActiveFilters): ActiveFilters {
+  return Object.fromEntries(
+    Object.entries(filters).filter(([, value]) => value !== undefined && value !== ""),
+  ) as ActiveFilters;
+}
+
 export default function Catalog() {
+  const queryClient = useQueryClient();
   const [filters, setFilters] = useState<ActiveFilters>({});
   const [filterFormKey, setFilterFormKey] = useState(0);
 
@@ -28,14 +35,13 @@ export default function Catalog() {
   );
 
   function applyFilters(next: ActiveFilters) {
-    const normalized = Object.fromEntries(
-      Object.entries(next).filter(([, value]) => value !== undefined && value !== ""),
-    ) as ActiveFilters;
+    const normalized = normalizeFilters(next);
+    queryClient.removeQueries({ queryKey: ["cars", normalized], exact: true });
     setFilters(normalized);
   }
 
   function resetFilters() {
-    setFilters({});
+    applyFilters({});
     setFilterFormKey((key) => key + 1);
   }
 
@@ -59,7 +65,9 @@ export default function Catalog() {
       <section className={styles.results} aria-label="Available cars">
         {cars.length > 0 && (
           <ul className={styles.grid} aria-busy={carsQuery.isFetching}>
-            {cars.map((car) => <CarCard key={car.id} car={car} />)}
+            {cars.map((car, index) => (
+              <CarCard key={car.id} car={car} isAboveTheFold={index < 4} />
+            ))}
           </ul>
         )}
 
@@ -84,9 +92,9 @@ export default function Catalog() {
             </button>
           </div>
         )}
-      </section>
 
-      {carsQuery.isPending && <Loader />}
+        {carsQuery.isFetching && <Loader />}
+      </section>
     </main>
   );
 }
