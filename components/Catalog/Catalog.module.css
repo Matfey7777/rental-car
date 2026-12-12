@@ -35,9 +35,11 @@
   min-height: 44px;
   border: 1px solid var(--light-blue);
   border-radius: 12px;
+  background: transparent;
   color: var(--main);
+  font-size: 16px;
   font-weight: 600;
-  transition: border-color 180ms ease, background 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
 .more button:hover:not(:disabled),
@@ -87,7 +89,7 @@
 
 @media (max-width: 560px) {
   .catalog {
-    padding-inline: 16px;
+    padding: 40px 16px 60px;
   }
 
   .grid {

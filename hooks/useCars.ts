@@ -1,6 +1,6 @@
 "use client";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { getCars, type CarsParams } from "@/lib/api";
 
 export function useCars(filters: Omit<CarsParams, "page" | "perPage">) {
@@ -11,5 +11,6 @@ export function useCars(filters: Omit<CarsParams, "page" | "perPage">) {
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
+    placeholderData: keepPreviousData,
   });
 }
