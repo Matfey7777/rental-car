@@ -1,57 +1,77 @@
 .card {
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  min-width: 0;
+  height: 100%;
+  min-height: 430px;
   padding: 16px;
   border-radius: 16px;
   background: var(--white);
 }
+
 .imageWrap {
   position: relative;
   width: 100%;
-  height: 268px;
+  height: 220px;
+  flex: 0 0 220px;
   overflow: hidden;
   border-radius: 14px;
   background: var(--badges);
 }
+
 .image {
   object-fit: cover;
 }
+
 .details {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 16px;
 }
+
 .titleRow {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  min-height: 40px;
 }
+
 .titleRow h2,
 .titleRow p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 20px;
   font-weight: 600;
 }
+
 .titleRow h2 {
   min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
+
 .titleRow h2 span {
   color: var(--light-blue);
 }
+
 .titleRow p {
-  flex: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
+
 .meta {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-rows: 18px 18px;
+  align-content: center;
   gap: 4px;
+  min-width: 0;
+  min-height: 50px;
   padding: 8px;
   border-radius: 8px;
   background: var(--badges);
@@ -59,15 +79,18 @@
   font-size: 12px;
   line-height: 16px;
 }
+
 .tags {
   display: flex;
   align-items: center;
   min-width: 0;
   gap: 6px;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  overflow: hidden;
   list-style: none;
 }
+
 .tags li {
   min-width: 0;
   overflow: hidden;
@@ -76,22 +99,43 @@
   padding-right: 6px;
   border-right: 1px solid var(--gray-light);
 }
+
 .tags li:last-child {
-  padding: 0;
+  flex: 1 1 auto;
+  padding-right: 0;
   border: 0;
 }
+
 .button {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  padding: 12px 14px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: var(--light-blue);
   color: var(--white);
   text-align: center;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.2s;
+  transition: background 180ms ease;
 }
-.button:hover {
+
+.button:hover,
+.button:focus-visible {
   background: var(--dark-blue);
+}
+
+@media (max-width: 560px) {
+  .card {
+    min-height: 0;
+  }
+
+  .imageWrap {
+    height: auto;
+    aspect-ratio: 1.35;
+    flex-basis: auto;
+  }
 }
