@@ -1,1 +1,53 @@
-.wrap{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;padding:8px 16px}.image{width:414px;max-width:100%;height:auto}.wrap div{max-width:360px}.wrap h2{margin:0 0 12px;font-size:24px}.wrap p{margin:0;color:var(--gray)}.wrap button{min-width:156px;padding:12px 20px;border:1px solid var(--light-blue);border-radius:12px;background:transparent;color:var(--main);font-weight:600}.wrap button:hover{background:var(--light-blue);color:var(--white)}
+ .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin: -20px 0 48px;
+  text-align: center;
+}
+
+.image {
+  width: 414px;
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap div {
+  width: 351px;
+  max-width: 100%;
+}
+
+.wrap h2 {
+  margin: 40px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.wrap p {
+  margin: 16px 0 0;
+  color: var(--gray);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.wrap button {
+  width: 156px;
+  height: 44px;
+  margin-top: 40px;
+  border: 1px solid var(--light-blue);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--main);
+  font-weight: 600;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.wrap button:hover,
+.wrap button:focus-visible {
+  border-color: var(--dark-blue);
+  background: var(--light-blue);
+  color: var(--white);
+}

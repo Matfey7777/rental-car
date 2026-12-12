@@ -3,15 +3,21 @@ import Link from "next/link";
 import type { Car } from "@/lib/api";
 import styles from "./CarCard.module.css";
 
+type Props = {
+  car: Car;
+  isAboveTheFold?: boolean;
+};
+
 function formatType(type: string) {
-  return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
+  const lower = type.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
 function formatMileage(mileage: number) {
-  return mileage.toLocaleString("en-US");
+  return String(mileage).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-export default function CarCard({ car }: { car: Car }) {
+export default function CarCard({ car, isAboveTheFold = false }: Props) {
   const title = `${car.brand} ${car.model}, ${car.year}`;
 
   return (
@@ -22,6 +28,7 @@ export default function CarCard({ car }: { car: Car }) {
           alt={title}
           fill
           sizes="(max-width: 560px) 100vw, (max-width: 800px) 50vw, (max-width: 1100px) 33vw, 25vw"
+          loading={isAboveTheFold ? "eager" : "lazy"}
           className={styles.image}
         />
       </div>
@@ -38,7 +45,9 @@ export default function CarCard({ car }: { car: Car }) {
           <ul className={styles.metaRow}>
             <li>{car.location.city}</li>
             <li>{car.location.country}</li>
-            <li title={car.rentalCompany}><span className={styles.truncate}>{car.rentalCompany}</span></li>
+            <li title={car.rentalCompany}>
+              <span className={styles.truncate}>{car.rentalCompany}</span>
+            </li>
           </ul>
           <ul className={styles.metaRow}>
             <li>{formatType(car.type)}</li>
