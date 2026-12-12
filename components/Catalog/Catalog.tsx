@@ -14,7 +14,8 @@ type ActiveFilters = Omit<CarsParams, "page" | "perPage">;
 
 export default function Catalog() {
   const [filters, setFilters] = useState<ActiveFilters>({});
-  const [formKey, setFormKey] = useState(0);
+  const [filterFormKey, setFilterFormKey] = useState(0);
+
   const filterQuery = useQuery<CarsFilters>({
     queryKey: ["car-filters"],
     queryFn: getCarsFilters,
@@ -26,24 +27,31 @@ export default function Catalog() {
     [carsQuery.data],
   );
 
-  const resetFilters = () => {
+  function applyFilters(next: ActiveFilters) {
+    const normalized = Object.fromEntries(
+      Object.entries(next).filter(([, value]) => value !== undefined && value !== ""),
+    ) as ActiveFilters;
+    setFilters(normalized);
+  }
+
+  function resetFilters() {
     setFilters({});
-    setFormKey((key) => key + 1);
-  };
+    setFilterFormKey((key) => key + 1);
+  }
 
   return (
     <main className={styles.catalog}>
       {filterQuery.isPending && <p className={styles.status}>Loading filters...</p>}
       {filterQuery.isError && (
         <p className={styles.error} role="alert">
-          Filters could not be loaded. Refresh the page and try again.
+          Unable to load filter options. Please refresh the page.
         </p>
       )}
       {filterQuery.data && (
         <CatalogFilters
-          key={formKey}
+          key={filterFormKey}
           options={filterQuery.data}
-          onApply={setFilters}
+          onApply={applyFilters}
           onReset={resetFilters}
         />
       )}
@@ -51,9 +59,7 @@ export default function Catalog() {
       <section className={styles.results} aria-label="Available cars">
         {cars.length > 0 && (
           <ul className={styles.grid} aria-busy={carsQuery.isFetching}>
-            {cars.map((car) => (
-              <CarCard key={car.id} car={car} />
-            ))}
+            {cars.map((car) => <CarCard key={car.id} car={car} />)}
           </ul>
         )}
 
@@ -63,7 +69,7 @@ export default function Catalog() {
 
         {carsQuery.isError && (
           <p className={styles.error} role="alert">
-            Cars could not be loaded. Please try again.
+            Something went wrong while loading cars. Please try again later.
           </p>
         )}
 

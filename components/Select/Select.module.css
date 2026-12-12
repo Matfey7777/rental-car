@@ -16,13 +16,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
   height: 44px;
   padding: 0 16px;
   border-radius: 12px;
   background: var(--white);
   color: var(--main);
+  font: inherit;
   text-align: left;
 }
 
@@ -33,8 +34,8 @@
 
 .selected {
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .chevron,
@@ -53,35 +54,38 @@
   top: calc(100% + 4px);
   left: 0;
   width: 100%;
-  padding: 8px;
+  padding: 8px 8px 8px 12px;
   border-radius: 12px;
   background: var(--white);
-  box-shadow: 0 4px 24px rgb(16 24 40 / 10%);
+  box-shadow: 0 4px 36px rgb(0 0 0 / 8%);
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-height: 272px;
+  gap: 8px;
+  max-height: 270px;
   margin: 0;
-  padding: 4px;
+  padding: 8px 4px;
   overflow-y: auto;
   list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-light) transparent;
 }
 
 .option,
 .optionSelected {
-  padding: 8px;
-  border-radius: 7px;
+  flex: 0 0 auto;
+  padding: 2px 4px;
   color: var(--gray);
+  font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
 }
 
 .option:hover,
 .option:focus-visible,
 .optionSelected {
-  background: var(--inputs);
   color: var(--main);
   outline: none;
 }

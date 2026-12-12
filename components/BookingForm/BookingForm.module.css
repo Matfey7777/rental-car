@@ -1,122 +1,133 @@
 .formCard {
-  padding: 24px;
-  border-radius: 14px;
+  padding: 32px;
+  border-radius: 16px;
   background: var(--white);
 }
 
-.formCard h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
+.title {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
 }
 
 .description {
-  margin: 0 0 20px;
+  margin-top: 8px;
   color: var(--gray);
-  font-size: 13px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .field {
+  position: relative;
   min-width: 0;
 }
 
-.fieldLabel {
-  display: block;
-  width: fit-content;
-  position: relative;
-  z-index: 1;
-  margin: 0 0 -9px 16px;
-  padding: 0 6px;
-  background: var(--white);
-  color: var(--error);
-  font-size: 14px;
-  line-height: 18px;
-}
-
-.inputWrap {
-  position: relative;
-}
-
-.form input,
-.form textarea {
+.input {
   display: block;
   width: 100%;
-  box-sizing: border-box;
-  border: 1px solid var(--inputs);
+  height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
   border-radius: 12px;
   background: var(--inputs);
-  padding: 18px 48px 14px 20px;
   color: var(--main);
   font: inherit;
+  font-weight: 500;
   font-size: 16px;
+  line-height: 20px;
   outline: none;
+  transition: border-color 180ms ease;
 }
 
-.form textarea {
-  min-height: 114px;
-  padding-top: 16px;
-  resize: none;
+.input::placeholder {
+  color: var(--gray);
 }
 
-.form input:focus,
-.form textarea:focus {
+.input:focus-visible {
   border-color: var(--light-blue);
 }
 
-.form input.invalid,
-.form textarea.invalid {
+.textarea {
+  height: 88px;
+  padding: 12px 52px 12px 20px;
+  resize: none;
+}
+
+.invalid .input {
+  padding-right: 52px;
   border-color: var(--error);
-  background: #ffe1e1;
+  background: var(--error-light);
+}
+
+.floatingLabel {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--error-light);
+  color: var(--error);
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .errorIcon {
   position: absolute;
-  top: 50%;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   width: 24px;
   height: 24px;
-  transform: translateY(-50%);
-  fill: none;
-  stroke: var(--error);
-  stroke-width: 2;
+  color: var(--error);
   pointer-events: none;
 }
 
-.errorDot {
-  fill: var(--error);
-  stroke: none;
+.errorIconTextarea {
+  top: 32px;
 }
 
-.fieldError {
-  margin: 3px 0 0;
+.errorText {
+  margin: 4px 0 0;
   color: var(--error);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
-.form button {
-  min-height: 54px;
-  border: 0;
+.button {
+  height: 44px;
   border-radius: 12px;
   background: var(--light-blue);
   color: var(--white);
   font-weight: 600;
   font-size: 16px;
-  cursor: pointer;
+  line-height: 20px;
+  transition: background 180ms ease;
 }
 
-.form button:hover:not(:disabled) {
+.button:hover:not(:disabled),
+.button:focus-visible {
   background: var(--dark-blue);
 }
 
-.form button:disabled {
-  opacity: .65;
+.button:disabled {
   cursor: wait;
+}
+
+.sending {
+  opacity: 0.7;
 }
 
 .success {
@@ -129,4 +140,10 @@
   margin: 0;
   color: var(--error);
   font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .formCard {
+    padding: 24px 16px;
+  }
 }

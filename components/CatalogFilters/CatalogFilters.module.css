@@ -2,9 +2,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
+  gap: 8px;
+  width: min(100%, 1200px);
   margin: 0 auto;
 }
 
@@ -16,13 +15,8 @@
   gap: 16px;
 }
 
-.controls > :nth-child(1) {
-  width: 204px;
-}
-
-.controls > :nth-child(2) {
-  width: 196px;
-}
+.controls > :nth-child(1) { width: 204px; }
+.controls > :nth-child(2) { width: 196px; }
 
 .mileage {
   width: 320px;
@@ -49,7 +43,7 @@
   width: 50%;
   min-width: 0;
   height: 44px;
-  padding: 0 20px;
+  padding: 0 24px;
   border: 0;
   outline: 0;
   background: var(--white);
@@ -75,8 +69,17 @@
   border-radius: 0 12px 12px 0;
 }
 
-.search {
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   width: 156px;
+  margin-top: 24px;
+}
+
+.search {
+  width: 100%;
   height: 44px;
   border-radius: 12px;
   background: var(--light-blue);
@@ -91,9 +94,8 @@
 }
 
 .clear {
-  align-self: flex-end;
-  padding: 2px 0;
   color: var(--gray);
+  font-size: 14px;
   transition: color 180ms ease;
 }
 
@@ -108,27 +110,21 @@
   font-size: 12px;
 }
 
-@media (max-width: 760px) {
-  .form {
-    width: min(100%, 520px);
-  }
-
+@media (max-width: 767px) {
   .controls {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 400px);
   }
 
   .controls > :nth-child(1),
   .controls > :nth-child(2),
   .mileage,
-  .search {
+  .actions {
     width: 100%;
   }
-}
 
-@media (max-width: 480px) {
-  .controls {
-    grid-template-columns: minmax(0, 1fr);
+  .actions {
+    margin-top: 4px;
   }
 }
