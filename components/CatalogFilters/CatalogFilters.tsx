@@ -63,7 +63,7 @@ export default function CatalogFilters({ options, onApply, onReset }: Props) {
           onChange={setBrand}
         />
         <Select
-          label="Price / 1 hour"
+          label="Price/ 1 hour"
           placeholder="Choose a price"
           options={priceOptions}
           value={price}
@@ -75,29 +75,33 @@ export default function CatalogFilters({ options, onApply, onReset }: Props) {
           <legend>Car mileage / km</legend>
           <div className={styles.mileageInputs}>
             <input
+              type="text"
               inputMode="numeric"
-              aria-label="Minimum mileage"
+              name="minMileage"
               placeholder="From"
+              aria-label="Mileage from, km"
               value={minMileage}
               onChange={(event) => setMinMileage(event.target.value.replace(/\\D/g, ""))}
             />
             <input
+              type="text"
               inputMode="numeric"
-              aria-label="Maximum mileage"
+              name="maxMileage"
               placeholder="To"
+              aria-label="Mileage to, km"
               value={maxMileage}
               onChange={(event) => setMaxMileage(event.target.value.replace(/\\D/g, ""))}
             />
           </div>
         </fieldset>
 
-        <button className={styles.search} type="submit">Search</button>
+        <div className={styles.actions}>
+          <button type="submit" className={styles.search}>Search</button>
+          <button type="button" className={styles.clear} onClick={handleReset}>Clear filters</button>
+        </div>
       </div>
 
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={styles.clear} type="button" onClick={handleReset}>
-        Clear filters
-      </button>
     </form>
   );
 }

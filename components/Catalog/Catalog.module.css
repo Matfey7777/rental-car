@@ -1,18 +1,23 @@
 .catalog {
   width: 100%;
-  padding: 72px 24px 96px;
+  padding: 84px 24px 104px;
 }
 
 .results {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: min(100%, 1200px);
   min-height: 420px;
-  margin: 56px auto 0;
+  margin: 60px auto 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
+  width: 100%;
   gap: 48px 32px;
   margin: 0;
   padding: 0;
@@ -26,18 +31,18 @@
 }
 
 .more button {
-  min-width: 156px;
+  width: 156px;
   min-height: 44px;
-  padding: 10px 20px;
   border: 1px solid var(--light-blue);
   border-radius: 12px;
   color: var(--main);
   font-weight: 600;
-  transition: background 180ms ease, color 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease;
 }
 
 .more button:hover:not(:disabled),
 .more button:focus-visible {
+  border-color: var(--dark-blue);
   background: var(--light-blue);
   color: var(--white);
 }

@@ -28,37 +28,34 @@ export default function Select({
   useEffect(() => {
     if (!isOpen) return;
 
-    function handlePointerDown(event: MouseEvent) {
+    function handleOutsideClick(event: MouseEvent) {
       if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
     }
 
-    function handleKeyDown(event: globalThis.KeyboardEvent) {
+    function handleEscape(event: globalThis.KeyboardEvent) {
       if (event.key === "Escape") setIsOpen(false);
     }
 
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
 
-  function selectOption(option: string) {
-    onChange(option);
+  function choose(value: string) {
+    onChange(value);
     setIsOpen(false);
   }
 
   function handleOptionKeyDown(event: KeyboardEvent<HTMLLIElement>, option: string) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      selectOption(option);
+      choose(option);
     }
   }
-
-  const selectedLabel = options.includes(value)
-    ? formatOption?.(value) ?? value
-    : placeholder;
 
   return (
     <div className={styles.field} ref={wrapperRef}>
@@ -72,7 +69,7 @@ export default function Select({
         aria-controls={listId}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <span className={styles.selected}>{selectedLabel}</span>
+        <span className={styles.selected}>{value ? (formatOption?.(value) ?? value) : placeholder}</span>
         <span className={isOpen ? styles.chevronOpen : styles.chevron} aria-hidden="true">⌄</span>
       </button>
 
@@ -86,7 +83,7 @@ export default function Select({
                 aria-selected={value === option}
                 tabIndex={0}
                 className={value === option ? styles.optionSelected : styles.option}
-                onClick={() => selectOption(option)}
+                onClick={() => choose(option)}
                 onKeyDown={(event) => handleOptionKeyDown(event, option)}
               >
                 {formatOption?.(option) ?? option}
