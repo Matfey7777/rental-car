@@ -3,7 +3,6 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
-  min-height: 430px;
   padding: 16px;
   border-radius: 16px;
   background: var(--white);
@@ -12,11 +11,19 @@
 .imageWrap {
   position: relative;
   width: 100%;
-  height: 220px;
-  flex: 0 0 220px;
+  height: 268px;
+  flex: 0 0 268px;
   overflow: hidden;
   border-radius: 14px;
   background: var(--badges);
+}
+
+.imageWrap::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgb(18 20 23 / 35%) 0%, transparent 42%);
+  pointer-events: none;
 }
 
 .image {
@@ -27,33 +34,29 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
   padding-top: 16px;
 }
 
 .titleRow {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 40px;
-}
-
-.titleRow h2,
-.titleRow p {
-  margin: 0;
-  font-size: 14px;
+  min-width: 0;
+  font-size: 16px;
   line-height: 20px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .titleRow h2 {
   min-width: 0;
+  margin: 0;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: inherit;
 }
 
 .titleRow h2 span {
@@ -62,48 +65,59 @@
 
 .titleRow p {
   flex: 0 0 auto;
+  margin: 0;
   white-space: nowrap;
+  font: inherit;
 }
 
 .meta {
-  display: grid;
-  grid-template-rows: 18px 18px;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
   min-width: 0;
-  min-height: 50px;
+  margin-bottom: 24px;
   padding: 8px;
   border-radius: 8px;
-  background: var(--badges);
-  color: var(--gray);
-  font-size: 12px;
-  line-height: 16px;
+  background: var(--bg);
 }
 
-.tags {
+.metaRow {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 6px;
   margin: 0;
   padding: 0;
   overflow: hidden;
   list-style: none;
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
-.tags li {
+.metaRow li {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
   min-width: 0;
+}
+
+.metaRow li:last-child {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.truncate {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  padding-right: 6px;
-  border-right: 1px solid var(--gray-light);
 }
 
-.tags li:last-child {
-  flex: 1 1 auto;
-  padding-right: 0;
-  border: 0;
+.metaRow li:not(:last-child)::after {
+  width: 1px;
+  height: 16px;
+  margin: 0 6px;
+  background: var(--gray-light);
+  content: "";
 }
 
 .button {
@@ -112,13 +126,14 @@
   justify-content: center;
   width: 100%;
   min-height: 44px;
-  margin-top: 20px;
+  margin-top: auto;
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--light-blue);
   color: var(--white);
   text-align: center;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 20px;
   font-weight: 600;
   transition: background 180ms ease;
 }
@@ -128,14 +143,16 @@
   background: var(--dark-blue);
 }
 
-@media (max-width: 560px) {
-  .card {
-    min-height: 0;
-  }
-
+@media (max-width: 1100px) {
   .imageWrap {
     height: auto;
-    aspect-ratio: 1.35;
+    aspect-ratio: 1 / 1;
     flex-basis: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .imageWrap {
+    aspect-ratio: 1.35;
   }
 }

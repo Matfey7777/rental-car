@@ -3,14 +3,12 @@ import Link from "next/link";
 import type { Car } from "@/lib/api";
 import styles from "./CarCard.module.css";
 
-function Tags({ items }: { items: string[] }) {
-  return (
-    <ul className={styles.tags}>
-      {items.map((item, index) => (
-        <li key={`${item}-${index}`} title={item}>{item}</li>
-      ))}
-    </ul>
-  );
+function formatType(type: string) {
+  return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
+}
+
+function formatMileage(mileage: number) {
+  return mileage.toLocaleString("en-US");
 }
 
 export default function CarCard({ car }: { car: Car }) {
@@ -37,8 +35,15 @@ export default function CarCard({ car }: { car: Car }) {
         </div>
 
         <div className={styles.meta}>
-          <Tags items={[car.location.city, car.location.country, car.rentalCompany]} />
-          <Tags items={[car.type, `${car.mileage.toLocaleString("en-US")} km`]} />
+          <ul className={styles.metaRow}>
+            <li>{car.location.city}</li>
+            <li>{car.location.country}</li>
+            <li title={car.rentalCompany}><span className={styles.truncate}>{car.rentalCompany}</span></li>
+          </ul>
+          <ul className={styles.metaRow}>
+            <li>{formatType(car.type)}</li>
+            <li>{formatMileage(car.mileage)} km</li>
+          </ul>
         </div>
       </div>
 

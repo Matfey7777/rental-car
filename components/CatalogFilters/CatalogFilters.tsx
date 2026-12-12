@@ -29,17 +29,20 @@ export default function CatalogFilters({ options, onApply, onReset }: Props) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (minMileage && maxMileage && Number(minMileage) > Number(maxMileage)) {
-      setError("Minimum mileage cannot be greater than maximum mileage.");
-      return;
+    let from = minMileage;
+    let to = maxMileage;
+    if (from && to && Number(from) > Number(to)) {
+      [from, to] = [to, from];
+      setMinMileage(from);
+      setMaxMileage(to);
     }
 
     setError("");
     onApply({
       ...(brand ? { brand } : {}),
       ...(price ? { price: Number(price) } : {}),
-      ...(minMileage ? { minMileage: Number(minMileage) } : {}),
-      ...(maxMileage ? { maxMileage: Number(maxMileage) } : {}),
+      ...(from ? { minMileage: Number(from) } : {}),
+      ...(to ? { maxMileage: Number(to) } : {}),
     });
   }
 
@@ -81,7 +84,7 @@ export default function CatalogFilters({ options, onApply, onReset }: Props) {
               placeholder="From"
               aria-label="Mileage from, km"
               value={minMileage}
-              onChange={(event) => setMinMileage(event.target.value.replace(/\\D/g, ""))}
+              onChange={(event) => setMinMileage(event.target.value.replace(/\D/g, ""))}
             />
             <input
               type="text"
@@ -90,7 +93,7 @@ export default function CatalogFilters({ options, onApply, onReset }: Props) {
               placeholder="To"
               aria-label="Mileage to, km"
               value={maxMileage}
-              onChange={(event) => setMaxMileage(event.target.value.replace(/\\D/g, ""))}
+              onChange={(event) => setMaxMileage(event.target.value.replace(/\D/g, ""))}
             />
           </div>
         </fieldset>
