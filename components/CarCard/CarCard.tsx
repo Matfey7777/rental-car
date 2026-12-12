@@ -1,16 +1,62 @@
-import Image from "next/image";
-import Link from "next/link";
-import type { Car } from "@/lib/api";
-import {formatCarType,formatLocation,formatMileage,formatRentalPrice} from "@/lib/format";
-import styles from "./CarCard.module.css";
-type Props={car:Car;isAboveTheFold?:boolean};
-export default function CarCard({car,isAboveTheFold=false}:Props){
-  const title=`${car.brand} ${car.model}, ${car.year}`;
-  return <li className={styles.card}>
-    <Link href={`/catalog/${car.id}`} className={styles.imageLink} aria-label={`View ${title}`}>
-      <div className={styles.imageWrap}><Image src={car.img} alt={title} fill sizes="(max-width:680px) 100vw,(max-width:1050px) 50vw,33vw" priority={isAboveTheFold} className={styles.image}/><span className={styles.imageLabel}>Available for rent</span></div>
-    </Link>
-    <div className={styles.details}><div className={styles.titleRow}><h2 title={title}>{car.brand} <span>{car.model}</span></h2><p>{formatRentalPrice(car.rentalPrice)}</p></div><p className={styles.year}>{car.year} model</p><div className={styles.meta}><span>{formatLocation(car.location.city,car.location.country)}</span><span>{formatCarType(car.type)}</span><span>{formatMileage(car.mileage)} km</span></div></div>
-    <Link href={`/catalog/${car.id}`} className={styles.button}>View details</Link>
-  </li>;
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Car } from '@/types/car';
+import { formatMileage, formatType } from '@/lib/format';
+import css from './CarCard.module.css';
+
+interface CarCardProps {
+  car: Car;
+  isAboveTheFold?: boolean;
+}
+
+export default function CarCard({ car, isAboveTheFold = false }: CarCardProps) {
+  const { id, img, brand, model, year, rentalPrice, location, rentalCompany, type, mileage } = car;
+  const carName = `${brand} ${model}, ${year}`;
+
+  return (
+    <article className={css.card}>
+      <div className={css.imageWrapper}>
+        <Image
+          src={img}
+          alt={carName}
+          fill
+          sizes="244px"
+          loading={isAboveTheFold ? 'eager' : 'lazy'}
+          className={css.image}
+        />
+      </div>
+
+      <div className={css.titleRow}>
+        <h2 className={css.title} title={carName}>
+          {brand} <span className={css.model}>{model}</span>, {year}
+        </h2>
+        <p className={css.price}>${rentalPrice}</p>
+      </div>
+
+      <div className={css.info}>
+        <ul className={css.infoRow}>
+          <li>{location.city}</li>
+          <li>{location.country}</li>
+          <li title={rentalCompany}>
+            <span className={css.truncate}>{rentalCompany}</span>
+          </li>
+        </ul>
+        <ul className={css.infoRow}>
+          <li>{formatType(type)}</li>
+          <li>{formatMileage(mileage)} km</li>
+        </ul>
+      </div>
+
+      <Link
+        href={`/catalog/${id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        prefetch={false}
+        className={css.button}
+        aria-label={`Read more about ${carName} (opens in a new tab)`}
+      >
+        Read more
+      </Link>
+    </article>
+  );
 }

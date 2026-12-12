@@ -1,7 +1,10 @@
-export const formatMileage = (value: number) => new Intl.NumberFormat("en-US").format(value);
-export const formatCarType = (value: string) => value.trim().replace(/\b\w/g, (letter) => letter.toUpperCase());
-export const formatLocation = (city: string, country: string) => [city.trim(), country.trim()].filter(Boolean).join(", ");
-export function formatRentalPrice(value: string) {
-  const amount = Number(value.replace(/[^\d.]/g, ""));
-  return Number.isFinite(amount) ? `$${amount.toLocaleString("en-US")}` : value;
+// 9582 -> "9 582"
+export function formatMileage(mileage: number): string {
+  return String(mileage).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+// "SUV" -> "Suv", "Sedan, Hatchback" -> "Sedan, hatchback"
+export function formatType(type: string): string {
+  const lower = type.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
