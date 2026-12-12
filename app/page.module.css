@@ -1,57 +1,92 @@
 .hero {
-  min-height: calc(100vh - 56px);
-
-  padding-top: 436px;
-  padding-bottom: 60px;
-
+  position: relative;
   display: flex;
   justify-content: center;
+  align-items: flex-end;
+  height: calc(100dvh - var(--header-height));
+  min-height: 700px;
+  padding-bottom: 60px;
+  overflow: hidden;
+  background-color: var(--color-main);
+}
 
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/hero.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+/* dark overlay from the design (#00000033) so the white text is readable */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+}
 
-  color: #fff;
+.image {
+  object-fit: cover;
 }
 
 .content {
+  padding: 0 var(--page-gutter);
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  color: var(--color-white);
 }
 
 .title {
-  margin: 0 0 16px;
-
   font-weight: 700;
   font-size: 60px;
-  line-height: 120%;
-  color: var(--white);
+  line-height: 1.2;
 }
 
-.text {
-  margin: 0 0 40px;
-
+.subtitle {
+  margin-top: 16px;
   font-weight: 600;
   font-size: 24px;
-  line-height: 133%;
-  color: var(--white);
+  line-height: 32px;
 }
 
 .button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 276px;
+  height: 44px;
+  margin-top: 40px;
+  border-radius: 12px;
   font-weight: 600;
   font-size: 16px;
-  line-height: 125%;
-  color: var(--white);
-  transition: background-color 0.3s ease;
-
-  background: var(--light-blue);
-  border-radius: 12px;
-  padding: 12px 99px;
+  line-height: 1.25;
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  transition: background-color var(--transition);
 }
 
-.button:hover {
-  background: var(--dark-blue);
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 520px;
+    padding-bottom: 40px;
+  }
+
+  .title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 276px;
+    margin-top: 32px;
+  }
 }

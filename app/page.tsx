@@ -1,15 +1,24 @@
-import Link from "next/link";
-import style from "./page.module.css";
+import Image from 'next/image';
+import Link from 'next/link';
+import css from './page.module.css';
 
-export default function Home() {
+export default function Hero() {
   return (
-    <section className={style.hero}>
-      <div className={`container ${style.content}`}>
-        <h1 className={style.title}>Find your perfect rental car</h1>
-        <p className={style.text}>
-          Reliable and budget-friendly rentals for any journey
-        </p>
-        <Link href="/catalog" className={style.button}>
+    <section className={css.hero}>
+      <Image
+        src="/hero.png"
+        alt="hero-baner"
+        fill
+        preload
+        fetchPriority="high"
+        sizes="100vw"
+        className={css.image}
+      />
+
+      <div className={css.content}>
+        <h1 className={css.title}>Find your perfect rental car</h1>
+        <p className={css.subtitle}>Reliable and budget-friendly rentals for any journey</p>
+        <Link href="/catalog" className={css.button} prefetch={false}>
           View Catalog
         </Link>
       </div>
